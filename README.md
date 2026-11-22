@@ -5,7 +5,7 @@ African‑language **Text‑to‑Speech** (speech from text) and **Speech Recogn
 
 Use it from a website, a phone app, a server, or just your terminal — **no special library required**.
 
-> 🟢 **Start free:** no account or API key is required. TTS API: 15 character-metered credits for guests or standard API accounts. Speech Recognition API: 10 guest or 15 signed-in transcriptions. [Check current allowances](https://abena.mobobi.com/playground/sdk/rate-limits/).
+> 🟢 **Start free:** no account or API key is required. TTS API: 20 character-metered credits for guests or standard API accounts. Speech Recognition API: 10 guest or 15 signed-in transcriptions. [Check current allowances](https://abena.mobobi.com/playground/sdk/rate-limits/).
 
 - 🌍 Live playground: <https://abena.mobobi.com/playground/tts/>
 - 🎙️ Speech Recognition playground: <https://abena.mobobi.com/playground/asr/>
