@@ -95,11 +95,11 @@ Fetch the live list any time: `GET /tts/voices.json`. Older short IDs and playgr
 | `kwabena_eng_high` | Kwabena High | English (Ghanaian accent) 🇬🇭 | Ghana | Male |
 | `chioma_eng`   | Chioma   | English (Nigerian accent, energetic) 🇳🇬 | Nigeria | Female |
 | `chioma_whispering_eng` | Chioma | English (Nigerian accent, whispering) 🇳🇬 | Nigeria | Female |
-| `mawuli_ewe`   | Mawuli   | Ewe                       | Ghana    | Male   |
+| `mawuli_ewe`   | Mawuli   | Ewe 🇬🇭                    | Ghana    | Male   |
 | `james_pcm_lite` | James Lite · Fast | Nigerian Pidgin English 🇳🇬 | Nigeria | Male |
 | `james_pcm_medium` | James Medium | Nigerian Pidgin English 🇳🇬 | Nigeria | Male |
 | `james_pcm_high` | James High | Nigerian Pidgin English 🇳🇬 | Nigeria | Male |
-| `amani_swh`    | Amani    | Swahili                   | Kenya    | Female |
+| `amani_swh`    | Amani    | Swahili 🇰🇪                | Kenya    | Female |
 | `abubakar_hau` | Abubakar | Hausa 🇳🇬                  | Nigeria  | Male   |
 | `folami_yor`   | Folami   | Yoruba 🇳🇬                 | Nigeria  | Female |
 
