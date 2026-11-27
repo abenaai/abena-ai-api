@@ -82,6 +82,8 @@ Fetch the live list any time: `GET /tts/voices.json`. Older short IDs and playgr
 | `abena_twi_lite` | Abena Lite | Twi (Akan, lighter voice) 🇬🇭 | Ghana | Female |
 | `kofi_twi_medium` | Kofi Medium | Twi (Akan) 🇬🇭 | Ghana | Male |
 | `kofi_twi_high` | Kofi High | Twi (Akan) 🇬🇭 | Ghana | Male |
+| `maame_fante_medium` | Maame Medium | Fante (Mfantse) 🇬🇭 | Ghana | Female |
+| `maame_fante_high` | Maame High | Fante (Mfantse) 🇬🇭 | Ghana | Female |
 | `kobby_gpe_lite` | Kobby Lite · Fast | Ghanaian Pidgin English 🇬🇭 | Ghana | Male |
 | `kobby_gpe_medium` | Kobby Medium | Ghanaian Pidgin English 🇬🇭 | Ghana | Male |
 | `kobby_gpe_high` | Kobby High | Ghanaian Pidgin English 🇬🇭 | Ghana | Male |
@@ -115,6 +117,15 @@ speech. New Web Studio podcasts and drama use Medium or High instead of Lite.
 Existing High IDs remain valid; the additional voices do not change request or
 response fields. Voice IDs and quality are recorded in the normal usage dashboard;
 historical records are not relabelled.
+
+### Maame: Fante (Mfantse)
+
+Use `maame_fante_medium` for balanced quality or `maame_fante_high` for High.
+Write natural Fante, including `ɛ` and `ɔ`; no pronunciation symbols are needed.
+Maame has no Lite version. Both voices use the existing character-based free
+allowance and purchased-credit rates for their quality tier, with unchanged
+request limits. Maame is also available for Web Studio podcasts and drama.
+Fante is a speech-generation option, not a speech-recognition language.
 
 ### Kofi: Male Akan Twi
 
