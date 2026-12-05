@@ -110,7 +110,7 @@ Fetch the live list any time: `GET /tts/voices.json`. Older short IDs and playgr
 Each voice offers **Medium** (recommended balance) and **High** quality. Choose
 the speaker and tier through `voice`; a separate `quality` field does not select it.
 Requests retain the chosen voice/tier rather than silently changing to Lite.
-On HTTP 503, wait for `Retry-After` before retrying.
+On HTTP 503, see [Retrying TTS safely](#retrying-tts-safely).
 
 `abena_twi_lite` remains available in the API and speech playground for lightweight
 speech. New Web Studio podcasts and drama use Medium or High instead of Lite.
@@ -136,7 +136,7 @@ Kofi has no Lite version. Send normal Akan Twi text, including `ɛ` and `ɔ`;
 the server handles pronunciation internally. Keep these
 letters in your displayed text. Choose the tier through `voice`, not a separate
 `quality` field. Requested tiers are not silently replaced with another voice;
-on HTTP 503, wait for `Retry-After` before retrying.
+on HTTP 503, see [Retrying TTS safely](#retrying-tts-safely).
 
 ### Ghana English Voice Tiers
 
@@ -149,8 +149,7 @@ Akua (female) and Kwabena (male) each offer:
 Choose the tier through `voice`, not a separate `quality` field. Existing aliases,
 including `gh-eng-accent-medium_v3` and `gh-eng-accent-male-medium_v3`, still select
 the original Lite voices; their historical names do not select the new Medium tier.
-Requested Medium/High voices are never silently downgraded. On HTTP 503, respect
-`Retry-After` and retry. The live voices endpoint lists installed options only.
+Requested Medium/High voices are never silently downgraded. On HTTP 503, see [Retrying TTS safely](#retrying-tts-safely). The live voices endpoint lists installed options only.
 
 ### Ghana Pidgin Voice Tiers
 
@@ -166,8 +165,7 @@ Despite its historical filename, `gpe-medium_v1` does not select the new Medium 
 Responses and new inference logs use the explicit tier ID and a `quality` value
 of `lite`, `medium`, or `high`. Existing historical logs are not rewritten.
 Select a tier through `voice`; sending a separate `quality` field does not change it.
-Requested tiers are never silently downgraded. On HTTP 503, wait for `Retry-After`
-before retrying. Use natural Ghana Pidgin text; no Twi letter placeholders are needed.
+Requested tiers are never silently downgraded. On HTTP 503, see [Retrying TTS safely](#retrying-tts-safely). Use natural Ghana Pidgin text; no Twi letter placeholders are needed.
 
 ### Nigerian Pidgin Voice Tiers
 
@@ -178,8 +176,7 @@ before retrying. Use natural Ghana Pidgin text; no Twi letter placeholders are n
 The legacy IDs `james_pcm`, `james`, `nigerian_pidgin_p`, and `nigerian_pidgin_s`
 still select **Lite**. New responses and inference logs identify the explicit tier;
 historical records stay unchanged. Choose through `voice`, not a separate `quality`
-field. Requested tiers are never silently downgraded; on HTTP 503, wait for
-`Retry-After` before retrying. Write natural Nigerian Pidgin; neural voices apply
+field. Requested tiers are never silently downgraded; on HTTP 503, see [Retrying TTS safely](#retrying-tts-safely). Write natural Nigerian Pidgin; neural voices apply
 the training text normalizer, including `₦` to "naira". Twi placeholders are not used.
 
 ## Speech Recognition
@@ -295,12 +292,16 @@ last fraction of free credit and charge only the remainder to purchased credit.
 Failed generation returns both portions. Old usage and purchased balances are
 not recalculated. ASR and Studio pricing are unchanged by TTS character metering.
 
-For authenticated retries, include a unique `Idempotency-Key` for each new
-generation (1–128 letters, digits, dots, underscores, colons or hyphens). Reuse
-the same key and identical input for retries, including initially free requests.
-Follow `Retry-After` while pending. You can also reuse a returned `billing_quote`
-with the identical input. Do not start a new key when an outcome is unknown.
-Guest requests do not support paid fallback or durable idempotent retries.
+### Retrying TTS safely
+
+For authenticated requests, use a unique `Idempotency-Key` for each new attempt
+(1–128 letters, digits, dots, underscores, colons or hyphens). Keep the input identical when retrying.
+
+- **Pending or timed out:** keep the same key or returned `billing_quote`. Follow `Retry-After` when provided.
+- **Failed and refunded:** if `error` is `generation_failed`, `retry_action` is `new_attempt`, and `credits_returned` is `true`, use a **new key** and omit the old `billing_quote`. The old key replays the failure.
+- **Already succeeded:** the same key returns the saved audio without another charge. Expired audio returns HTTP 410.
+
+HTTP 503 alone is not a reason to change keys. Use bounded retries with a delay. Guest requests do not support durable retries or paid fallback.
 
 Responses expose `X-Free-Credits-Remaining` and, on the purchased/durable route,
 `X-Purchased-Credits-Remaining`, `free_credits_used` and `purchased_credits_used`.
@@ -341,7 +342,7 @@ is not a permanent audio archive.
 | `413`       | Too large          | Shorten text (500 chars) or use audio no larger than 25 MB. |
 | `429`       | Too many requests  | Slow down and retry shortly. |
 | `500`       | Server issue       | Retry shortly; contact support if it persists. |
-| `503`       | At capacity        | Wait for the `Retry-After` interval, then retry the same request. |
+| `503`       | Temporarily unavailable or failed | Check the JSON response and follow [Retrying TTS safely](#retrying-tts-safely). |
 
 ---
 
